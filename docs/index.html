@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis Caching Demo — ASP.NET Core | Abhishek Rana</title>
+<meta name="description" content="ASP.NET Core Web API demo of Redis distributed caching: cache-aside, TTL, invalidation, graceful fallback and hit/miss statistics.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#14100e;color:#f3ece7;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:48px 20px}
+h1{font-size:2.2rem;line-height:1.15;margin:0 0 8px}
+.accent{color:#e07a3f}
+.card{background:#1f1916;border:1px solid #3a2d26;border-radius:14px;padding:20px 24px;margin:18px 0}
+code{background:#2b211c;padding:2px 7px;border-radius:6px}
+a{color:#f0a266}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 10px;border-bottom:1px solid #3a2d26;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<p class="accent"><strong>ASP.NET Core · .NET 8 · Redis</strong></p>
+<h1>Redis Caching Demo</h1>
+<p>A production-style demo of Redis distributed caching by <strong>Abhishek Rana</strong>, Senior Full Stack .NET Developer with 7+ years of experience. The data source is deliberately slow (about 800 ms per read); with Redis cache-aside in front of it, repeat requests return in a few milliseconds.</p>
+<div class="card">
+<h2>What it demonstrates</h2>
+<ul>
+<li><strong>Cache-aside pattern</strong> — Redis first, source on a miss, then populate the cache.</li>
+<li><strong>60-second TTL</strong> — data can never stay stale for long.</li>
+<li><strong>Invalidation on write</strong> — updates delete cache entries so reads stay fresh.</li>
+<li><strong>Graceful fallback</strong> — if Redis is down, requests still succeed.</li>
+<li><strong>Observable</strong> — <code>X-Cache</code> headers, benchmark and hit/miss statistics.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Run it</h2>
+<p><code>docker compose up -d</code> then <code>dotnet run</code>, and open <code>/swagger</code>.</p>
+<table>
+<tr><th>Endpoint</th><th>Description</th></tr>
+<tr><td><code>GET /api/products</code></td><td>Cached product list</td></tr>
+<tr><td><code>PUT /api/products/{id}</code></td><td>Update + invalidate cache</td></tr>
+<tr><td><code>GET /api/products/benchmark</code></td><td>Direct vs cached timing</td></tr>
+<tr><td><code>GET /api/cache/stats</code></td><td>Hit/miss statistics</td></tr>
+</table>
+</div>
+<p>Source code: <a href="https://github.com/avi-dotnet/redis-caching-demo-dotnet">github.com/avi-dotnet/redis-caching-demo-dotnet</a><br>
+Companion project: <a href="https://github.com/avi-dotnet/dotnet-memory-cache-demo">.NET Memory Cache Demo</a><br>
+Portfolio: <a href="https://avi-dotnet.github.io">avi-dotnet.github.io</a></p>
+</main>
+</body>
+</html>
